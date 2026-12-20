@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:sikora-2026-paint-threshold:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintThreshold.lean"
+      },
+      "lineage": "collected:sikora-2026-paint-threshold:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "sikora-2026-paint-threshold",
+      "scope": "in_scope",
+      "statement": "For every integer $m\\ge1$,\n$\\max\\{0,m-2\\}\\le T(m)\\le2m-2$. In particular $T(m)=\\Theta(m)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A linear bound for Sikora's paint threshold",
+      "toolchain": null,
+      "version": 2,
+      "work": "sikora-2026-paint-threshold"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:sikora-2026-paint-threshold:2:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintThreshold.lean"
+      },
+      "lineage": "collected:sikora-2026-paint-threshold:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "sikora-2026-paint-threshold",
+      "scope": "in_scope",
+      "statement": "Let $G$ be an $n$-vertex graph with chromatic number $q\\ge2$.\nFor every integer $k\\ge(q-1)n-q$ we have $\\chi_P(G\\vee K_k)=k+q$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A linear bound for Sikora's paint threshold",
+      "toolchain": null,
+      "version": 2,
+      "work": "sikora-2026-paint-threshold"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:sikora-2026-paint-threshold:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintThreshold.lean"
+      },
+      "lineage": "collected:sikora-2026-paint-threshold:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "sikora-2026-paint-threshold",
+      "scope": "in_scope",
+      "statement": "Let $G$ be a complete $q$-partite graph with $q\\ge2$ nonempty parts,\n$n$ vertices and second largest part size $s$, counting ties.\nThe least $k\\ge0$ with $\\chi_P(G\\vee K_k)=k+q$ lies between\n$\\max\\{0,s-q\\}$ and $(q-1)n-q$.\nFor fixed $q$ and all parts of size $m$, this minimum is $\\Theta(m)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A linear bound for Sikora's paint threshold",
+      "toolchain": null,
+      "version": 2,
+      "work": "sikora-2026-paint-threshold"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A linear bound for Sikora's paint threshold},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Online colouring of clique joins; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A linear bound for Sikora's paint threshold}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Witold Sikora's Question~9.5 (arXiv:2611.37757v3, p.~26)
+affirmatively by a weighted painting strategy. For every positive integer
+$m$, the least $k\ge0$ for which $K_{m,m}\vee K_k$ has paint number $k+2$
+lies between $\max\{0,m-2\}$ and $2m-2$. For any $n$-vertex graph
+of chromatic number $q\ge2$, adjoining $k\ge(q-1)n-q$ universal
+vertices gives paint number $k+q$. Painter reserves one reply per colour class
+and adjusts its weight as the clique shrinks.
+\end{abstract}
+
+\section{The threshold}
+
+How many universal vertices must we add to a graph before its paint
+number equals its chromatic number? For the balanced complete bipartite
+graph we prove that the answer grows linearly in the size of a part.
+Throughout, graphs are finite and simple. The join $G\vee K_k$ adds a
+clique of $k$ vertices adjacent to all of $G$, with $k=0$ allowed.
+
+In the painting game \cite[pp.~1--2]{kmz}, each vertex starts with $t$
+tokens. Each round Lister marks a nonempty set of uncoloured vertices,
+removing one token from each. Painter colours an independent subset of
+the mark, possibly empty, with a fresh colour. Lister wins if an
+uncoloured vertex then has no tokens. Painter wins when all vertices
+are coloured. Thus a vertex may be coloured on its last token.
+The paint number $\chi_P$ is the least winning uniform budget $t$
+for Painter. Marking everything in every round gives $\chi_P\ge\chi$,
+since each round produces at most one colour class.
+
+For $m\ge1$ write
+\[
+ T(m)=\min\{k\in\mathbb Z_{\ge0}:\chi_P(K_{m,m}\vee K_k)=k+2\}.
+\]
+Kozik, Micek and Zhu \cite[Theorem~3, pp.~3--4]{kmz} proved existence
+for general joins, tracking degree deficits with a clique of order $|V(G)|^2$ in their proof.
+For $K_{m,m}$, Sikora \cite[Theorem~1.2 and Question~9.5]{s}
+gives $T(m)\le\lfloor(m-1)^2/2\rfloor$ via the Alon--Tarsi number
+and asks ``Is it linear in $m$?'' Our strategy allows Painter to
+leave part of a class uncoloured if its remaining weight is small.
+
+\begin{theorem}\label{main}
+For every integer $m\ge1$,
+$\max\{0,m-2\}\le T(m)\le2m-2$. In particular $T(m)=\Theta(m)$.
+\end{theorem}
+
+\section{A strategy for clique joins}
+
+\begin{theorem}\label{join}
+Let $G$ be an $n$-vertex graph with chromatic number $q\ge2$.
+For every integer $k\ge(q-1)n-q$ we have $\chi_P(G\vee K_k)=k+q$.
+\end{theorem}
+
+\begin{proof}
+Fix a proper $q$-colouring of $G$ and start with $k+q$ tokens per vertex.
+In rounds with a clique mark, Painter may need $k$ replies for the clique.
+Reserve one further reply for each colour class. A round without a
+clique mark costs no reservation.
+
+Let $r$ count uncoloured clique vertices and $h$ count unused reservations.
+Call a class available if it still has its reservation.
+For each uncoloured vertex $v$ of $G$ with $t_v$ tokens, set
+\[
+ b=\frac q{q-1},\quad c_r=\frac{q-1}{r+q},\quad x_v=b^{r+h-t_v},
+ \qquad w_v=\begin{cases}
+ c_r x_v & \text{in an available class},\\
+ x_v & \text{otherwise}.
+ \end{cases}
+\]
+The potential $\Phi=\sum_v w_v$ starts at $c_k n\le1$.
+As the clique shrinks, $c_r$ grows. Enough unmarked weight in each
+available class offsets this growth. If a class falls below the
+threshold, Painter can afford to spend its reservation.
+Use weights from before the token deduction for each decision.
+
+\paragraph{No clique mark.}
+Let $S$ be the total marked weight and choose a class with maximum
+marked weight $M$. Colour all its marked vertices. Since $r,h$ are
+unchanged, surviving marked weights multiply by $b$. Thus
+$\Delta\Phi=(b-1)S-bM\le0$ by $M\ge S/q$.
+
+\paragraph{A clique mark.}
+For each available class let $A$ be the sum of $x_v$ over its uncoloured
+vertices and $U$ the sum over the unmarked ones among them.
+If some such class has
+\[
+ U<\frac{q}{r+q} A,
+\]
+colour all its marked vertices and spend its reservation. Now $h$
+drops by one, so no surviving $x_v$ increases. In the chosen class the
+survivors were unmarked. Their new contribution is
+\[
+ U/b<\frac{q-1}{r+q} A=c_r A.
+\]
+Thus $\Phi$ decreases strictly.
+
+Otherwise colour one marked clique vertex. Now $r$ drops by one.
+For surviving vertices of $G$, $x_v$ stays fixed on the mark and
+is divided by $b$ off it. Each available class therefore contributes
+\[
+ c_{r-1}(A-U/q)
+ \le \frac{q-1}{r+q-1}\left(1-\frac1{r+q}\right)A=c_r A.
+\]
+In the other classes no weight increases. This rule includes $h=0$.
+
+\paragraph{Safety.}
+Every surviving clique vertex has at least $r+h$ tokens, since each
+round with a clique mark reduces $r+h$ by one. For $G$ we have
+$\Phi\le1$, strictly once any reservation has been spent.
+A zero-token survivor in a class whose reservation was spent would
+contribute $b^{r+h}\ge1$. In an available class it would contribute
+\[
+ c_r b^{r+h}\ge\frac{q}{r+q}b^r
+ \ge\frac{q}{r+q}\left(1+\frac r{q-1}\right)\ge1.
+\]
+If no reservation has been spent, then $h=q>1$ and the first inequality
+is strict. This excludes a loss even at $r=0$. Each round strictly
+decreases the sum of tokens on uncoloured vertices, so Painter wins.
+Finally $\chi(G\vee K_k)=q+k$ because the clique requires $k$ colours
+disjoint from those of $G$.
+\end{proof}
+
+\section{Two large parts}
+
+\begin{corollary}\label{multi}
+Let $G$ be a complete $q$-partite graph with $q\ge2$ nonempty parts,
+$n$ vertices and second largest part size $s$, counting ties.
+The least $k\ge0$ with $\chi_P(G\vee K_k)=k+q$ lies between
+$\max\{0,s-q\}$ and $(q-1)n-q$.
+For fixed $q$ and all parts of size $m$, this minimum is $\Theta(m)$.
+\end{corollary}
+
+\begin{proof}
+The upper bound follows from Theorem~\ref{join} since $\chi(G)=q$.
+Suppose $t=k+q<s$. Call the two largest parts the sides.
+The join has $t$ parts and an independent set meets at most one.
+In each side designate $t$ distinct vertices numbered $1,\ldots,t$
+and one further vertex.
+
+Start with $t$ tokens. In round $i$ for $1\le i\le t$, Lister marks
+all uncoloured vertices except vertex $i$ in each side where Painter
+has yet to colour a vertex. Before round $i$ at least one part is
+untouched, and each untouched part has an always-marked vertex.
+If a part stays untouched for all $t$ rounds, this same vertex runs
+out of tokens. Thus survival forces Painter to play in each part
+exactly once.
+
+In either side, the vertex omitted in that side's unique round
+survives and has been marked in every other round. The two surviving
+vertices so obtained are adjacent and have one token each. Marking
+both wins for Lister.
+Thus $k\ge s-q$ is necessary. With equal parts the bounds are
+$m-q$ and $q(q-1)m-q$, giving the stated order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $q=2$, $s=m$ and $n=2m$ in Corollary~\ref{multi}.
+\end{proof}
+
+For $m\ge4$ the lower bound also follows from Cano et al.\
+\cite[Theorem~8, pp.~4 and~7]{cano}. Set $a=b=m$, $s=0$ and
+$\ell=m-2$ in their notation. Their quotient is $1$ and the required
+inequality reduces to $m\ge\binom{m-1}{m-1}+\binom{m-1}{m-2}=m$.
+Thus the corresponding list-colouring threshold is at least $m-2$.
+This transfers to painting because paintability implies list colourability with the same budget
+by presenting each list colour in turn and marking all still uncoloured
+vertices whose lists contain it, skipping empty marks.
+
+\paragraph{Formal scope.}\raggedright
+In \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintGame.lean}{\texttt{PaintGame.lean}},
+\texttt{sikora\_paintable\_iff\_paintNumber\_eq} identifies success
+with $k+2$ tokens and equality of the paint number to $k+2$.
+The declarations
+\href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintLower.lean}{\texttt{sikora\_not\_paintable}}
+and \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintUpper.lean}{\texttt{sikora\_paintable\_upper}}
+give the obstruction for $k+3\le m$ and a winning strategy for $k=42m$,
+respectively. For $m\ge1$,
+\href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintThreshold.lean}{\texttt{sikora\_question\_9\_5}}
+combines them into $\max\{0,m-2\}\le T(m)\le42m$.
+Theorem~\ref{join}, Corollary~\ref{multi} and the bound $2m-2$ in Theorem~\ref{main}
+have written proofs above.
+\par
+
+\begin{thebibliography}{9}
+\bibitem{cano} K. Cano, E. Gutknecht, G. Kappaganthula, G. Miller,
+J. A. Mudrock and E. Thornburgh,
+\emph{On the Ohba Number and Generalized Ohba Numbers of Complete Bipartite Graphs},
+\href{https://arxiv.org/pdf/2403.06291v1}{arXiv:2403.06291v1} (2024).
+\bibitem{kmz} J. Kozik, P. Micek and X. Zhu,
+\emph{Towards on-line Ohba's conjecture},
+\href{https://arxiv.org/pdf/1111.5458v2}{arXiv:1111.5458v2} (2012).
+\bibitem{s} W. Sikora, \emph{An Alon--Tarsi analogue of Ohba's Theorem},
+\href{https://arxiv.org/pdf/2611.37757v3}{arXiv:2611.37757v3} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 61402,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "a1ae96aa8c6fe2a62424c9d652bc78d9e04c0b1e37c4c1cb990c38cbe476c60e",
+      "sha256": "a1ae96aa8c6fe2a62424c9d652bc78d9e04c0b1e37c4c1cb990c38cbe476c60e"
+    },
+    "source": {
+      "bytes": 4384,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "2ea7c8f90b713323fe837e98c47f6fe28982902ab2e687c6082d1c0b0e79d5bf",
+      "sha256": "2ea7c8f90b713323fe837e98c47f6fe28982902ab2e687c6082d1c0b0e79d5bf"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer Witold Sikora’s Question 9.5 (arXiv:2611.37757v3, p. 26) affirmatively by a weighted painting strategy. For every positive integer m, the least k ≥ 0 for which K_{m,m} ∨ K_k has paint number k + 2 lies between max{0, m − 2} and 2m − 2. For any n-vertex graph of chromatic number q ≥ 2, adjoining k ≥ (q − 1)n − q universal vertices gives paint number k + q. Painter reserves one reply per colour class and adjusts its weight as the clique shrinks.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Coloring/PaintThreshold.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 61402,
+      "sha256": "a1ae96aa8c6fe2a62424c9d652bc78d9e04c0b1e37c4c1cb990c38cbe476c60e",
+      "url": "/api/v1/collected-papers/sikora-2026-paint-threshold/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-20T08:39:29.289448961Z",
+    "record": "sikora-2026-paint-threshold",
+    "repository_name": "10.5281-zenodo.25444136-a-linear-bound-for-sikora-s-paint-threshold",
+    "source": {
+      "bytes": 4384,
+      "sha256": "2ea7c8f90b713323fe837e98c47f6fe28982902ab2e687c6082d1c0b0e79d5bf",
+      "url": "/api/v1/collected-papers/sikora-2026-paint-threshold/files/source?version=2"
+    },
+    "title": "A linear bound for Sikora's paint threshold",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-20T08:39:29.289448961Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "sikora-2026-paint-threshold"
+  }
+}
