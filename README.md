@@ -5,13 +5,15 @@
 We answer Witold Sikora’s Question 9.5 (arXiv:2611.37757v3, p. 26) affirmatively by a weighted painting strategy. For every positive integer m, the least k ≥ 0 for which K_{m,m} ∨ K_k has paint number k + 2 lies between max{0, m − 2} and 2m − 2. For any n-vertex graph of chromatic number q ≥ 2, adjoining k ≥ (q − 1)n − q universal vertices gives paint number k + q. Painter reserves one reply per colour class and adjusts its weight as the clique shrinks.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25444137](https://doi.org/10.5281/zenodo.25444137)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25444136](https://doi.org/10.5281/zenodo.25444136)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [sikora-2026-paint-threshold](https://mathesis-omega-research.apps.chrono-ai.fun/papers/sikora-2026-paint-threshold?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A linear bound for Sikora's paint threshold. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/sikora-2026-paint-threshold?version=2
+Haobo Ma, Wenlin Zhang (2026). A linear bound for Sikora's paint threshold. Mathesis, version 2. https://doi.org/10.5281/zenodo.25444137
 
 ## Statement progress
 
